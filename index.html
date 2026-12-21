@@ -116,7 +116,7 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':
 document.getElementById('add').onclick=()=>{const v=document.getElementById('custom').value.trim();if(v){action=v;save({action});document.getElementById('custom').value=''}};
 document.getElementById('custom').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('add').click()});
 document.getElementById('complete').onclick=()=>{if(action&&!current()?.completed)save({action,completed:true})};
-document.getElementById('saveReflection').onclick=()=>{
+document.getElementById('saveReflection').addEventListener('click',()=>{
   let status=document.getElementById('reflectionStatus');
   if(!status){
     status=document.createElement('p');
@@ -130,7 +130,7 @@ document.getElementById('saveReflection').onclick=()=>{
     status.textContent='Sorry, your reflection could not be saved. Please try again.';
     console.error('Reflection save error:',error);
   }
-};
+});
 document.getElementById('clear').onclick=()=>{if(confirm('Clear your private One Kind Thing history from this device? This cannot be undone.')){entries=[];action='';feeling='';localStorage.removeItem(KEY);document.getElementById('reflection').value='';render()}};
 document.getElementById('aboutToggle').onclick=()=>{const t=document.getElementById('aboutText');t.hidden=!t.hidden;document.getElementById('aboutIcon').textContent=t.hidden?'+':'−';document.getElementById('aboutToggle').setAttribute('aria-expanded',String(!t.hidden))};
 const REMINDER_KEY = 'one-kind-thing-reminders-v1';
