@@ -1,0 +1,17 @@
+{
+  "name": "One Kind Thing",
+  "short_name": "One Kind Thing",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf7fc",
+  "theme_color": "#ede7f8",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
