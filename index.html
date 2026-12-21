@@ -83,6 +83,20 @@
 <aside class="commit"><span class="bigHeart">♡</span><span class="eyebrow">YOUR LITTLE INTENTION</span><h3 id="chosen">Your kind thing starts here.</h3><p id="choosecopy">Choose an idea or write your own. There is no perfect answer — just one thoughtful step.</p><button class="primary full" id="complete" disabled>I did my kind thing</button><small id="doneNote"></small></aside></div></section>
 <section class="reflect" id="reflect"><div><span class="eyebrow">A MOMENT FOR YOU</span><h2>Pause & notice.</h2><p>Kindness doesn't have to be big to matter. Take a moment to recognize what you did.</p><blockquote>“I am capable. I am kind.<br>I can make a difference.”</blockquote></div><div class="card"><label>How did it make you feel?</label><div class="feelings" id="feelings"></div><label for="reflection">What happened? What did you notice?</label><textarea id="reflection" rows="4" placeholder="Write a thought, a moment, or how your action affected someone..."></textarea><button class="outline" id="saveReflection">Save my reflection</button><small>🔒 Your reflections stay in this browser on this device.</small></div></section>
 <section class="progress"><div class="progressCard"><span class="eyebrow">YOUR PRIVATE LITTLE GARDEN</span><strong id="count">0</strong><h3 id="countLabel">kind things completed</h3><p>Your personal acts of kindness, saved on this device.</p></div><div class="card"><h3>Recent moments</h3><ul id="recent"><li>Your kind moments will appear here as you go.</li></ul><button class="clear" id="clear">Clear my data</button><p class="notice">Your history is private to this browser. A shared worldwide counter and scheduled reminders are not enabled in this starter version.</p></div></section>
+<section class="section" id="pastReflections">
+  <div class="heading">
+    <div>
+      <span class="eyebrow">YOUR PRIVATE JOURNAL</span>
+      <h2>Past reflections</h2>
+      <p>Look back on the little moments that made a difference.</p>
+    </div>
+  </div>
+  <div class="card">
+    <ul id="pastReflectionList">
+      <li>Your reflections will appear here.</li>
+    </ul>
+  </div>
+</section>
 <section class="about" id="about"><button class="aboutToggle" id="aboutToggle" aria-expanded="false"><span><small>WHY KINDNESS?</small><b>A little psychology behind the idea</b></span><strong id="aboutIcon">+</strong></button><div class="aboutText" id="aboutText" hidden><p><b>Prosocial behavior</b> means choosing to do something that benefits another person. Research suggests that kind acts can also support the giver's well-being and sense of connection.</p><p><b>Positive reinforcement:</b> noticing and reflecting on a kind action can make us more likely to repeat it. This app uses encouragement, not guilt or punishment.</p><p><b>Self-belief:</b> when we notice ourselves doing kind things, those actions can become evidence for a positive identity: “I am kind. I can make a difference.”</p></div></section>
 </main><footer class="footer">✿<p>One kind thing at a time.</p><small>Made with a little love ♡</small></footer>
 <script>
@@ -111,6 +125,21 @@ function render(){
  const done=entries.filter(e=>e.completed).length;document.getElementById('count').textContent=done;document.getElementById('countLabel').textContent=done===1?'kind thing completed':'kind things completed';
  const recent=[...entries].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
  document.getElementById('recent').innerHTML=recent.length?recent.map(e=>`<li><span>♡</span><div><b>${escapeHtml(e.action||'A kind intention')}</b><small>${new Date(e.date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})} · ${e.completed?'Completed':'Chosen'}</small></div></li>`).join(''):'<li>Your kind moments will appear here as you go.</li>';
+ const pastReflections=[...entries]
+  .filter(e=>e.reflection&&e.reflection.trim())
+  .sort((a,b)=>b.date.localeCompare(a.date));
+
+ document.getElementById('pastReflectionList').innerHTML=
+  pastReflections.length
+   ?pastReflections.map(e=>`
+    <li>
+      <div>
+        <b>${new Date(e.date+'T12:00:00').toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'})}</b>
+        <p>${e.feeling?escapeHtml(e.feeling)+'<br>':''}${escapeHtml(e.reflection).replace(/\n/g,'<br>')}</p>
+      </div>
+    </li>
+   `).join('')
+   :'<li>Your reflections will appear here as you write them. 💗</li>';
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 document.getElementById('add').onclick=()=>{const v=document.getElementById('custom').value.trim();if(v){action=v;save({action});document.getElementById('custom').value=''}};
